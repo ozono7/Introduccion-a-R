@@ -49,6 +49,19 @@ punto de partida para estudiantes que nunca han programado.
   Incluye los archivos `datos_clase_05.csv`, `diluciones_clase_05.csv`
   y `replicas_clase_05.csv` con las mediciones y un gráfico de la
   concentración final frente al volumen de solución madre tomado.
+- **Clase 6:** control de flujo: `if`, `else if` y `else`, operadores de
+  comparación y lógicos, `ifelse()` para clasificar un vector completo,
+  bucles `for`, contadores, acumuladores, `break` y `next`, y bucles
+  anidados. Trabaja con el control de calidad de 12 muestras de agua
+  residual tratada (DQO de 48 a 121 mg/L, pH de 6.2 a 9.4, turbidez de
+  9 a 35 NTU): 8 muestras cumplen el límite de referencia de DQO de
+  100 mg/L y 4 no lo cumplen (M6, M7, M10 y M12), la media de la DQO
+  es 88.42 mg/L, la media de la turbidez es 19.09 NTU y 8 muestras
+  cumplen el control completo (DQO y pH). Incluye el archivo
+  `datos_clase_06.csv` con las mediciones, el archivo
+  `resultados_clase_06.csv` con la clasificación de cada muestra según
+  su DQO y su pH, y un gráfico de la DQO de cada muestra frente al
+  límite de referencia.
 
 ## Cómo usarlo
 
