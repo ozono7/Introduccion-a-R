@@ -228,22 +228,39 @@ write.csv(agua[orden_dqo, ], "agua_ordenada_por_dqo.csv", row.names = FALSE)
 #
 # Guardar el gráfico como imagen PNG a 300 dpi: png() abre el archivo
 # de imagen, plot() dibuja dentro de él y dev.off() lo cierra y lo guarda.
-# Las etiquetas del gráfico van sin acentos: en algunos equipos el
-# dispositivo de gráficos no muestra bien los acentos y salen signos
-# raros. El texto de la lección sí lleva acentos.
+# Paleta EVA-02/EVA-01 (fondo blanco, cuadrícula punteada y bordes nítidos).
 png("grafico_clase_03_dqo_turbidez.png", width = 7, height = 5,
-    units = "in", res = 300)
+    units = "in", res = 300, bg = "white")
+par(mar = c(5, 5.2, 4.2, 2), bg = "white",
+    col.axis = "#1A1A1A", col.lab = "#1A1A1A", col.main = "#1A1A1A")
 plot(agua$turbidez_ntu, agua$dqo_mg_l,
-     pch = 19, cex = 1.4,
-     col = ifelse(agua$punto == "entrada", "#C62828", "#2E7D32"),
+     type = "n",
+     xlim = c(0, max(agua$turbidez_ntu) * 1.12),
+     ylim = c(0, max(agua$dqo_mg_l) * 1.15),
+     las = 1,
+     font.lab = 2,
      main = "DQO frente a turbidez en agua residual",
-     sub = "Muestras a la entrada y a la salida del tratamiento",
      xlab = "Turbidez (NTU)",
      ylab = "DQO (mg/L)")
+mtext(bquote("Muestras a la entrada y a la salida del tratamiento (" * italic(n) == .(nrow(agua)) * ")"),
+      side = 3, line = 0.4, cex = 0.9, col = "#4A4A4A")
+grid(col = "gray84", lty = "dotted", lwd = 0.8)
+points(agua$turbidez_ntu, agua$dqo_mg_l,
+       pch = 21, cex = 1.5, lwd = 1.2,
+       bg = ifelse(agua$punto == "entrada", "#E63946", "#90EE90"),
+       col = "#1A1A1A")
+box(col = "#1A1A1A", lwd = 1.2)
 legend("topleft",
-       legend = c("entrada", "salida"),
-       col = c("#C62828", "#2E7D32"),
-       pch = 19)
+       legend = c("Entrada", "Salida"),
+       pt.bg = c("#E63946", "#90EE90"),
+       col = "#1A1A1A",
+       pch = 21,
+       pt.cex = 1.4,
+       pt.lwd = 1.2,
+       bty = "o",
+       box.col = "#1A1A1A",
+       bg = "white",
+       title = "Punto de muestreo")
 dev.off()
 
 # Interpretación

@@ -287,30 +287,63 @@ print(x)
 # --------------------------------------------------------------------------
 library(ggplot2)
 
-# Cada punto es una dilución: en el eje horizontal, el volumen tomado
-# de la solución madre 1.00 mol/L; en el vertical, la concentración
-# final calculada con la función de la sección 3.
-grafico <- ggplot(diluciones,
-                  aes(x = volumen_madre_ml,
-                      y = concentracion_final_mol_l)) +
-  geom_point(size = 3) +
-  geom_smooth(method = "lm", se = FALSE, color = "blue") +
-  labs(title = "Dilución de NaCl 1.00 mol/L a 100 mL",
-       x = "Volumen de solución madre tomado (mL)",
-       y = "Concentración final (mol/L)") +
-  theme_minimal()
-
-print(grafico)
-
-# ggsave() guarda el gráfico como imagen PNG, a 300 dpi.
-ggsave("grafico_clase_05_dilucion.png", plot = grafico,
-       width = 7, height = 5, dpi = 300)
+tema_publicacion <- function(base_size = 12) {
+  theme_classic(base_size = base_size) +
+    theme(
+      plot.title = element_text(face = "bold", size = base_size + 2, hjust = 0.5,
+                                color = "#1A1A1A", margin = margin(b = 4)),
+      plot.subtitle = element_text(size = base_size - 1.5, hjust = 0.5,
+                                   color = "#4A4A4A", margin = margin(b = 10)),
+      plot.title.position = "plot",
+      axis.title = element_text(face = "bold", size = base_size, color = "#1A1A1A"),
+      axis.text = element_text(size = base_size - 1.5, color = "#1A1A1A"),
+      axis.line = element_line(color = "#1A1A1A", linewidth = 0.7),
+      axis.ticks = element_line(color = "#1A1A1A", linewidth = 0.6),
+      panel.grid.major = element_line(color = "gray84", linetype = "dotted", linewidth = 0.45),
+      panel.grid.minor = element_blank(),
+      plot.background = element_rect(fill = "white", color = NA),
+      panel.background = element_rect(fill = "white", color = NA),
+      plot.margin = margin(12, 16, 12, 12)
+    )
+}
 
 # La recta ajustada a los puntos da la pendiente y la ordenada al
 # origen calculadas con los datos de las diluciones, y el R2 dice qué
 # tan bien la recta describe los puntos.
 ajuste_dilucion <- lm(concentracion_final_mol_l ~ volumen_madre_ml,
                       data = diluciones)
+etiqueta_dilucion <- bquote(paste(
+  italic(C)[2] == italic(C)[1] * italic(V)[1] / italic(V)[2],
+  "  (", italic(R)^2 == .(sprintf("%.4f", summary(ajuste_dilucion)$r.squared)),
+  ",  ", italic(n) == .(nrow(diluciones)), ")"
+))
+
+# Cada punto es una dilución: en el eje horizontal, el volumen tomado
+# de la solución madre 1.00 mol/L; en el vertical, la concentración
+# final calculada con la función de la sección 3.
+grafico <- ggplot(diluciones,
+                  aes(x = volumen_madre_ml,
+                      y = concentracion_final_mol_l)) +
+  geom_smooth(method = "lm", se = FALSE, color = "#FF1493", linewidth = 1.1) +
+  geom_point(shape = 21, size = 3.5, fill = "#8E7CC3", color = "#1A1A1A", stroke = 0.8) +
+  annotate("text", x = min(diluciones$volumen_madre_ml),
+           y = max(diluciones$concentracion_final_mol_l) * 0.96,
+           label = as.character(as.expression(etiqueta_dilucion)),
+           parse = TRUE, hjust = 0, size = 3.8, color = "#5E4396", fontface = "bold") +
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.08))) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.12))) +
+  labs(title = "Dilución de NaCl 1.00 mol/L a 100 mL",
+       subtitle = "Relación lineal entre volumen de solución madre y concentración final",
+       x = expression("Volumen de solución madre tomado (" * italic(V)[1] * ", mL)"),
+       y = expression("Concentración final (" * italic(C)[2] * ", mol/L)")) +
+  tema_publicacion()
+
+print(grafico)
+
+# ggsave() guarda el gráfico como imagen PNG, a 300 dpi.
+ggsave("grafico_clase_05_dilucion.png", plot = grafico,
+       width = 7, height = 5, dpi = 300, bg = "white")
+
 print(summary(ajuste_dilucion))
 cat("Pendiente (mol/L por mL):", coef(ajuste_dilucion)[2], "\n")
 cat("Ordenada al origen (mol/L):", coef(ajuste_dilucion)[1], "\n")

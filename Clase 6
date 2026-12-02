@@ -329,6 +329,31 @@ write.csv(resultados, "resultados_clase_06.csv", row.names = FALSE)
 # --------------------------------------------------------------------------
 library(ggplot2)
 
+tema_publicacion <- function(base_size = 12) {
+  theme_classic(base_size = base_size) +
+    theme(
+      plot.title = element_text(face = "bold", size = base_size + 2, hjust = 0.5,
+                                color = "#1A1A1A", margin = margin(b = 4)),
+      plot.subtitle = element_text(size = base_size - 1.5, hjust = 0.5,
+                                   color = "#4A4A4A", margin = margin(b = 10)),
+      plot.title.position = "plot",
+      axis.title = element_text(face = "bold", size = base_size, color = "#1A1A1A"),
+      axis.text = element_text(size = base_size - 1.5, color = "#1A1A1A"),
+      axis.line = element_line(color = "#1A1A1A", linewidth = 0.7),
+      axis.ticks = element_line(color = "#1A1A1A", linewidth = 0.6),
+      panel.grid.major = element_line(color = "gray84", linetype = "dotted", linewidth = 0.45),
+      panel.grid.minor = element_blank(),
+      legend.position = "top",
+      legend.title = element_text(face = "bold", size = base_size - 1, color = "#1A1A1A"),
+      legend.text = element_text(size = base_size - 1.5, color = "#1A1A1A"),
+      legend.background = element_blank(),
+      legend.key = element_blank(),
+      plot.background = element_rect(fill = "white", color = NA),
+      panel.background = element_rect(fill = "white", color = NA),
+      plot.margin = margin(12, 16, 12, 12)
+    )
+}
+
 # ggplot ordena las etiquetas de texto alfabéticamente, así que M10
 # quedaría entre M1 y M2. Para que las muestras salgan en orden, la
 # columna se convierte en factor con los niveles en el orden M1 a M12.
@@ -341,20 +366,30 @@ muestras$muestra <- factor(muestras$muestra,
 # ese límite.
 grafico <- ggplot(muestras,
                   aes(x = muestra, y = dqo_mg_l,
-                      color = cumple_dqo)) +
-  geom_point(size = 3) +
-  geom_hline(yintercept = limite_dqo, linetype = "dashed") +
+                      fill = cumple_dqo)) +
+  geom_hline(yintercept = limite_dqo, linetype = "dashed",
+             color = "#FF1493", linewidth = 0.9) +
+  geom_point(shape = 21, size = 3.8, color = "#1A1A1A", stroke = 0.85) +
+  annotate("text", x = 0.6, y = limite_dqo + 3.8,
+           label = "Límite de referencia (100 mg/L)",
+           hjust = 0, color = "#FF1493", fontface = "bold", size = 3.4) +
+  scale_fill_manual(
+    values = c("cumple" = "#90EE90", "no cumple" = "#E63946"),
+    labels = c("cumple" = "Cumple", "no cumple" = "No cumple")
+  ) +
+  scale_y_continuous(expand = expansion(mult = c(0.08, 0.14))) +
   labs(title = "DQO de las muestras de agua tratada",
+       subtitle = bquote("Control de calidad frente al límite de descarga (" * italic(n) == .(nrow(muestras)) * ")"),
        x = "Muestra",
        y = "DQO (mg/L)",
-       color = "Clasificación") +
-  theme_minimal()
+       fill = "Clasificación") +
+  tema_publicacion()
 
 print(grafico)
 
 # ggsave() guarda el gráfico como imagen PNG, a 300 dpi.
 ggsave("grafico_clase_06_dqo.png", plot = grafico,
-       width = 7, height = 5, dpi = 300)
+       width = 7, height = 5, dpi = 300, bg = "white")
 
 # Interpretación:
 # El gráfico muestra la DQO de las 12 muestras de agua tratada: cada

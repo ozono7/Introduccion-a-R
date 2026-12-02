@@ -189,17 +189,28 @@ print(paste("Días con temperatura mayor que 25 °C:",
 #
 # Guardar el gráfico como imagen PNG a 300 dpi: png() abre el archivo
 # de imagen, plot() dibuja dentro de él y dev.off() lo cierra y lo guarda.
-# Las etiquetas del gráfico van sin acentos: en algunos equipos el
-# dispositivo de gráficos no muestra bien los acentos y salen signos
-# raros. El texto de la lección sí lleva acentos.
+# Paleta EVA-01 (publicación en fondo blanco) con tipografía científica
+# usando expression() para cursivas y subíndices.
 png("grafico_clase_02_od680.png", width = 7, height = 5,
-    units = "in", res = 300)
+    units = "in", res = 300, bg = "white")
+par(mar = c(5, 5.2, 4.2, 2), bg = "white",
+    col.axis = "#1A1A1A", col.lab = "#1A1A1A", col.main = "#1A1A1A")
 plot(dias, od680,
-     type = "b", pch = 19, col = "#2E7D32", lwd = 2,
-     main = "Crecimiento de Chlorella vulgaris",
-     sub = "Densidad optica a 680 nm durante 7 dias",
-     xlab = "Dia de cultivo (dias)",
-     ylab = "OD680 (adimensional)")
+     type = "n",
+     xlim = c(0, 6),
+     ylim = c(0, max(od680) * 1.15),
+     las = 1,
+     font.lab = 2,
+     main = expression(bold("Crecimiento de ") * bolditalic("Chlorella vulgaris")),
+     xlab = expression(bold("Día de cultivo (días)")),
+     ylab = expression(bold(OD[680] ~ "(adimensional)")))
+mtext(bquote("Densidad óptica a 680 nm durante 7 días (" * italic(n) == .(length(od680)) * ")"),
+      side = 3, line = 0.4, cex = 0.9, col = "#4A4A4A")
+grid(col = "gray84", lty = "dotted", lwd = 0.8)
+lines(dias, od680, col = "#5E4396", lwd = 2.4)
+points(dias, od680, pch = 21, bg = "#8E7CC3", col = "#1A1A1A",
+       cex = 1.45, lwd = 1.2)
+box(col = "#1A1A1A", lwd = 1.2)
 dev.off()
 
 # Interpretación
