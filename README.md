@@ -62,6 +62,17 @@ punto de partida para estudiantes que nunca han programado.
   `resultados_clase_06.csv` con la clasificación de cada muestra según
   su DQO y su pH, y un gráfico de la DQO de cada muestra frente al
   límite de referencia.
+- **Clase 7:** dplyr: `filter()`, `select()`, `mutate()`, `summarise()` y
+  `group_by()`, `arrange()` y el operador tubería `%>%`, con
+  `case_when()`, `starts_with()` y `ends_with()`. Trabaja con el
+  monitoreo de la calidad del agua en tres sitios durante 6 días (río,
+  laguna y efluente tratado; 18 muestras): DQO media de 54.00 mg/L en
+  el río, 74.00 mg/L en la laguna y 120.67 mg/L en el efluente,
+  oxígeno disuelto medio de 7.68, 6.28 y 4.68 mg/L en el mismo orden,
+  y 5 muestras con DQO baja, 7 con DQO moderada y 6 con DQO alta.
+  Incluye el archivo `datos_clase_07.csv` con las mediciones, el
+  archivo `resultados_clase_07.csv` con el resumen por sitio y un
+  gráfico de la DQO media de cada sitio con sus barras de error.
 
 ## Cómo usarlo
 
