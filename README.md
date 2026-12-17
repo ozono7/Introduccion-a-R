@@ -73,6 +73,16 @@ punto de partida para estudiantes que nunca han programado.
   Incluye el archivo `datos_clase_07.csv` con las mediciones, el
   archivo `resultados_clase_07.csv` con el resumen por sitio y un
   gráfico de la DQO media de cada sitio con sus barras de error.
+- **Clase 8:** tidyr: `pivot_longer()` y `pivot_wider()`, pasar de
+  formato ancho a formato largo y de vuelta, calcular la remoción con
+  el formato largo y armar la tabla para el informe. Trabaja con el
+  seguimiento de un reactor de tratamiento de agua residual durante 5
+  días (DQO, nitrógeno amoniacal y fósforo total, los tres en mg/L):
+  remoción final de 65.8 % en nitrógeno amoniacal, 64.2 % en DQO y
+  60.0 % en fósforo total. Incluye el archivo `datos_clase_08.csv`
+  con las mediciones, el archivo `resultados_clase_08.csv` con la
+  remoción en % por día en formato ancho y un gráfico de la remoción
+  de los tres parámetros frente al día de tratamiento.
 
 ## Cómo usarlo
 
